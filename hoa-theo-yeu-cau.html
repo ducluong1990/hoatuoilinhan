@@ -25,17 +25,20 @@
     <div class="form-box">
       <div class="form-notice" id="formNotice"><i class="fas fa-check-circle"></i> Đã gửi yêu cầu! Chúng tôi sẽ liên hệ bạn trong 15 phút.</div>
       <form onsubmit="return handleOrderSubmit(event)">
+        <!-- Tiêu đề email tự động -->
+        <input type="hidden" name="_subject" value="🎨 YÊU CẦU THIẾT KẾ HOA RIÊNG TỪ WEBSITE">
+
         <div class="form-row">
-          <div class="form-group"><label>Họ tên *</label><input type="text" class="form-control" required placeholder="Nguyễn Văn A"></div>
-          <div class="form-group"><label>Số điện thoại *</label><input type="tel" class="form-control" required placeholder="09xx xxx xxx"></div>
+          <div class="form-group"><label>Họ tên *</label><input type="text" name="Ho_Ten" class="form-control" required placeholder="Nguyễn Văn A"></div>
+          <div class="form-group"><label>Số điện thoại *</label><input type="tel" name="So_Dien_Thoai" class="form-control" required placeholder="09xx xxx xxx"></div>
         </div>
-        <div class="form-group"><label>Mô tả mẫu hoa mong muốn *</label><textarea class="form-control" rows="4" required placeholder="VD: Bó hồng pastel 20 bông, giấy Hàn, tone pastel nhẹ..."></textarea></div>
-        <div class="form-group"><label>Ảnh mẫu tham khảo (nếu có)</label><input type="file" class="form-control"></div>
+        <div class="form-group"><label>Mô tả mẫu hoa mong muốn *</label><textarea name="Mo_Ta_Mau_Hoa" class="form-control" rows="4" required placeholder="VD: Bó hồng pastel 20 bông, giấy Hàn, tone pastel nhẹ..."></textarea></div>
+        <div class="form-group"><label>Ảnh mẫu tham khảo (Nếu có, vui lòng gửi qua Zalo)</label><input type="file" class="form-control" disabled style="background:#f9f9f9; cursor:not-allowed;"></div>
         <div class="form-row">
-          <div class="form-group"><label>Ngân sách dự kiến</label><input type="text" class="form-control" placeholder="VD: 500.000đ"></div>
-          <div class="form-group"><label>Thời gian giao</label><input type="text" class="form-control" placeholder="VD: 20h ngày 15/12/2025"></div>
+          <div class="form-group"><label>Ngân sách dự kiến</label><input type="text" name="Ngan_Sach" class="form-control" placeholder="VD: 500.000đ"></div>
+          <div class="form-group"><label>Thời gian giao</label><input type="text" name="Thoi_Gian_Giao" class="form-control" placeholder="VD: 20h ngày 15/12/2025"></div>
         </div>
-        <div class="form-group"><label>Địa chỉ giao</label><input type="text" class="form-control" placeholder="Số nhà, đường, quận/huyện, Hà Nội"></div>
+        <div class="form-group"><label>Địa chỉ giao</label><input type="text" name="Dia_Chi" class="form-control" placeholder="Số nhà, đường, quận/huyện, Hà Nội"></div>
         <button type="submit" class="btn btn-primary btn-lg btn-block">Gửi yêu cầu – Chúng tôi liên hệ trong 15 phút</button>
         <p style="text-align:center;margin-top:16px;color:var(--gray);font-size:.88rem">Hoặc gọi ngay <a href="tel:0967438802" style="color:var(--phone);font-weight:600">0967 438 802</a> · <a href="https://zalo.me/0967438802" target="_blank" style="color:var(--zalo);font-weight:600">Nhắn Zalo</a></p>
       </form>

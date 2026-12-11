@@ -22,7 +22,6 @@
 
 <section class="section">
   <div class="container">
-    <!-- Đã sửa lại cấu trúc thẻ div ở đây -->
     <div class="contact-boxes">
       <div class="contact-box phone">
         <i class="fas fa-phone"></i>
@@ -52,11 +51,14 @@
       <h2 style="margin-bottom:20px;text-align:center">Gửi tin nhắn cho chúng tôi</h2>
       <div class="form-notice" id="formNotice"><i class="fas fa-check-circle"></i> Đã gửi tin nhắn! Chúng tôi sẽ phản hồi sớm nhất.</div>
       <form onsubmit="return handleOrderSubmit(event)">
+        <!-- Tiêu đề email tự động -->
+        <input type="hidden" name="_subject" value="✉️ TIN NHẮN LIÊN HỆ TỪ WEBSITE">
+        
         <div class="form-row">
-          <div class="form-group"><label>Họ tên *</label><input type="text" class="form-control" required></div>
-          <div class="form-group"><label>Số điện thoại *</label><input type="tel" class="form-control" required></div>
+          <div class="form-group"><label>Họ tên *</label><input type="text" name="Ho_Ten" class="form-control" required></div>
+          <div class="form-group"><label>Số điện thoại *</label><input type="tel" name="So_Dien_Thoai" class="form-control" required></div>
         </div>
-        <div class="form-group"><label>Nội dung</label><textarea class="form-control" rows="4" placeholder="Bạn cần tư vấn gì?"></textarea></div>
+        <div class="form-group"><label>Nội dung</label><textarea name="Noi_Dung" class="form-control" rows="4" placeholder="Bạn cần tư vấn gì?"></textarea></div>
         <button type="submit" class="btn btn-primary btn-block">Gửi tin nhắn</button>
       </form>
     </div>

@@ -25,15 +25,18 @@
     <div class="form-box">
       <div class="form-notice" id="formNotice"><i class="fas fa-check-circle"></i> Đặt hoa thành công! Chúng tôi sẽ gọi xác nhận trong 5 phút.</div>
       <form onsubmit="return handleOrderSubmit(event)">
+        <!-- Tiêu đề email tự động -->
+        <input type="hidden" name="_subject" value="🌸 ĐƠN ĐẶT HOA MỚI TỪ WEBSITE">
+        
         <div class="form-row">
-          <div class="form-group"><label>Họ tên *</label><input type="text" class="form-control" required placeholder="Nguyễn Văn A"></div>
-          <div class="form-group"><label>Số điện thoại *</label><input type="tel" class="form-control" required placeholder="09xx xxx xxx"></div>
+          <div class="form-group"><label>Họ tên *</label><input type="text" name="Ho_Ten" class="form-control" required placeholder="Nguyễn Văn A"></div>
+          <div class="form-group"><label>Số điện thoại *</label><input type="tel" name="So_Dien_Thoai" class="form-control" required placeholder="09xx xxx xxx"></div>
         </div>
-        <div class="form-group"><label>Email</label><input type="email" class="form-control" placeholder="email@example.com"></div>
+        <div class="form-group"><label>Email</label><input type="email" name="Email" class="form-control" placeholder="email@example.com"></div>
 
         <div class="form-group">
           <label>Chọn dòng hoa *</label>
-          <select class="form-control" required>
+          <select name="Dong_Hoa" class="form-control" required>
             <option value="">-- Chọn dòng hoa --</option>
             <option>Hoa bó</option>
             <option>Hoa sự kiện / Hoa cưới</option>
@@ -44,13 +47,13 @@
           </select>
         </div>
 
-        <div class="form-group"><label>Tên sản phẩm / Mẫu hoa mong muốn *</label><input type="text" class="form-control" id="productName" required placeholder="VD: Bó hồng Pastel Linh An"></div>
+        <div class="form-group"><label>Tên sản phẩm / Mẫu hoa mong muốn *</label><input type="text" name="Ten_San_Pham" class="form-control" id="productName" required placeholder="VD: Bó hồng Pastel Linh An"></div>
 
-        <div class="form-group"><label>Lời chúc / Lời chia buồn</label><textarea class="form-control" rows="3" placeholder="Nội dung ghi trên thiệp/băng rôn..."></textarea></div>
+        <div class="form-group"><label>Lời chúc / Lời chia buồn</label><textarea name="Loi_Chuc" class="form-control" rows="3" placeholder="Nội dung ghi trên thiệp/băng rôn..."></textarea></div>
 
         <div class="form-row">
           <div class="form-group"><label>Quận / Huyện *</label>
-            <select class="form-control" required>
+            <select name="Quan_Huyen" class="form-control" required>
               <option value="">-- Chọn --</option>
               <option>Ba Đình</option><option>Hoàn Kiếm</option><option>Đống Đa</option>
               <option>Hai Bà Trưng</option><option>Cầu Giấy</option><option>Thanh Xuân</option>
@@ -59,17 +62,17 @@
               <option>Khác (ngoài Hà Nội)</option>
             </select>
           </div>
-          <div class="form-group"><label>Địa chỉ chi tiết *</label><input type="text" class="form-control" required placeholder="Số nhà, đường..."></div>
+          <div class="form-group"><label>Địa chỉ chi tiết *</label><input type="text" name="Dia_Chi" class="form-control" required placeholder="Số nhà, đường..."></div>
         </div>
 
         <div class="form-row">
-          <div class="form-group"><label>Ngày giao *</label><input type="date" class="form-control" required></div>
-          <div class="form-group"><label>Giờ giao *</label><input type="time" class="form-control" required></div>
+          <div class="form-group"><label>Ngày giao *</label><input type="date" name="Ngay_Giao" class="form-control" required></div>
+          <div class="form-group"><label>Giờ giao *</label><input type="time" name="Gio_Giao" class="form-control" required></div>
         </div>
 
         <div class="form-group">
           <label>Phương thức thanh toán</label>
-          <select class="form-control">
+          <select name="Phuong_Thuc_Thanh_Toan" class="form-control">
             <option>COD – Thanh toán khi nhận hoa</option>
             <option>Chuyển khoản ngân hàng</option>
             <option>Ví Momo</option>

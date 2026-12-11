@@ -177,7 +177,6 @@
   <span class="tooltip" style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; background-color: #1877f2; color: #ffffff;">Fanpage Facebook</span>
 </a>
     </div>
-
     <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang"><i class="fas fa-arrow-up"></i></button>
     <div class="mobile-sticky-bar">
       <a href="tel:0967438802" class="call"><i class="fas fa-phone"></i> Gọi ngay</a>
@@ -248,15 +247,49 @@
     }
   });
 
+  // ===== HÀM GỬI FORM QUA FORMSUBMIT =====
   window.handleOrderSubmit = function (e) {
     e.preventDefault();
-    const n = document.getElementById('formNotice');
-    if (n) {
-      n.classList.add('show');
-      n.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      e.target.reset();
-      setTimeout(() => n.classList.remove('show'), 7000);
-    }
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    
+    // Hiệu ứng đang gửi
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+    submitBtn.disabled = true;
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // Gửi ngầm qua FormSubmit AJAX về email
+    fetch("https://formsubmit.co/ajax/ducluong1990@gmail.com", {
+      method: "POST",
+      headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(res => {
+      // Hiển thị thông báo thành công
+      const n = document.getElementById('formNotice');
+      if (n) {
+        n.classList.add('show');
+        n.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        form.reset();
+        setTimeout(() => n.classList.remove('show'), 7000);
+      }
+    })
+    .catch(error => {
+      alert("Có lỗi xảy ra khi gửi đơn. Vui lòng gọi trực tiếp hotline 0967 438 802!");
+    })
+    .finally(() => {
+      // Khôi phục lại nút bấm
+      submitBtn.innerHTML = originalBtnText;
+      submitBtn.disabled = false;
+    });
+
     return false;
   };
 })();
