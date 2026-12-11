@@ -51,12 +51,12 @@ img { max-width: 100%; display: block; }
 .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .header-hotline { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--phone); font-size: .88rem; white-space: nowrap; }
 
-/* FIX ICON TRÒN HOÀN HẢO TRÊN HEADER */
+/* CĂN GIỮA ICON HEADER TUYỆT ĐỐI */
 .header-social { display: flex; gap: 8px; align-items: center; }
-.header-social a { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--white); padding: 0; overflow: hidden; }
-.header-social a i { font-size: 14px; line-height: 1; display: block; margin-top: 1px; }
-/* Fix chữ f bị lệch trái trên FontAwesome */
-.header-social a.fb i { padding-left: 2px; }
+.header-social a { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); padding: 0; overflow: hidden; }
+.header-social a i { font-size: 14px; line-height: 1; display: block; }
+/* Dịch chuyển chữ f sang phải 1px để vào chính giữa */
+.header-social a.fb i { transform: translateX(1px); } 
 .header-social a.zalo { background: var(--zalo); } 
 .header-social a.fb { background: var(--fb); }
 
@@ -76,17 +76,18 @@ img { max-width: 100%; display: block; }
 .mobile-menu a { display: block; padding: 14px 0; font-weight: 500; }
 .menu-contact { margin-top: 24px; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
 
-/* FIX NÚT TRONG MENU MOBILE ĐỒNG ĐỀU CHIỀU CAO & BỎ VÒNG TRÒN */
+/* NÚT TRONG MENU MOBILE - BỎ HOÀN TOÀN VÒNG TRÒN */
 .menu-contact .btn { display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 16px; font-size: 15px; gap: 8px; border-radius: 8px; }
-.menu-contact .btn i { margin: 0; padding: 0; font-size: 16px; }
+.menu-contact .btn i { margin: 0; padding: 0; font-size: 16px; transform: none; }
 .btn-zalo { background: var(--zalo) !important; color: var(--white) !important; }
 .btn-fb { background: var(--fb) !important; color: var(--white) !important; }
 
 .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1500; }
 .overlay.open { display: block; }
 
-/* Ẩn cụm nút liên hệ nổi khi mở menu mobile để không bị đè lên */
-body.menu-open .fab-stack { display: none !important; }
+/* ẨN FAB VÀ STICKY BAR KHI MỞ MENU (Sẽ được JS hỗ trợ) */
+body.menu-open .fab-stack,
+body.menu-open .mobile-sticky-bar { display: none !important; }
 
 /* BUTTONS */
 .btn { display: inline-block; padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: .9rem; text-align: center; cursor: pointer; border: none; transition: all .25s ease; font-family: inherit; }
@@ -210,15 +211,26 @@ body.menu-open .fab-stack { display: none !important; }
 .fab-stack { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 12px; }
 .fab { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; box-shadow: 0 4px 16px rgba(0,0,0,.2); position: relative; cursor: pointer; transition: transform .2s; padding: 0; }
 .fab i { line-height: 1; display: block; }
-/* Fix chữ f lệch trên FAB */
-.fab.fb i { padding-left: 3px; }
+
+/* TRIỆT ĐỂ CĂN GIỮA CHỮ F TRÊN FAB */
+.fab.fb i { 
+  transform: translateX(2px); 
+  margin-top: 1px; /* Nhích xuống 1px cho cân đối */
+}
+
 .fab:hover { transform: scale(1.1); }
 .fab.zalo { background: var(--zalo); animation: pulse 2s infinite; }
 .fab.phone { background: var(--phone); animation: pulse 2s infinite 0.5s; }
 .fab.fb { background: var(--fb); animation: pulse 2s infinite 1s; }
 .fab .tooltip { position: absolute; right: 68px; top: 50%; transform: translateY(-50%); background: var(--charcoal); color: var(--white); padding: 6px 12px; border-radius: 6px; font-size: .78rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .fab:hover .tooltip { opacity: 1; }
-@keyframes pulse { 0%,100% { box-shadow: 0 4px 16px rgba(0,0,0,.2), 0 0 0 0 rgba(0,0,0,.15); } 50% { box-shadow: 0 4px 16px rgba(0,0,0,.2), 0 0 0 10px rgba(0,0,0,0); } }
+
+/* FIX LỖI VÒNG TRÒN TRẮNG TRÊN PC BẰNG CÁCH ĐỔI KEYFRAMES */
+@keyframes pulse { 
+  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2); }
+  70% { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
 
 /* BACK TO TOP */
 .back-to-top { position: fixed; right: 24px; bottom: 210px; width: 44px; height: 44px; border-radius: 50%; background: var(--charcoal); color: var(--white); border: none; cursor: pointer; display: none; z-index: 8000; box-shadow: var(--shadow); }

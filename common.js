@@ -202,7 +202,7 @@
     const ov = document.getElementById('overlay');
     const cb = document.getElementById('closeMenuBtn');
     
-    // Thêm/Xóa class body.menu-open để ẩn cụm nút FAB
+    // FIX TRIỆT ĐỂ LỖI VÒNG TRÒN ẨN: Ép ẩn FAB và Thanh Sticky bằng JS
     const closeMenu = () => { 
         mm.classList.remove('open'); 
         ov.classList.remove('open'); 
@@ -212,7 +212,7 @@
     if (mb) mb.addEventListener('click', () => { 
         mm.classList.add('open'); 
         ov.classList.add('open'); 
-        document.body.classList.add('menu-open'); // Kích hoạt ẩn FAB
+        document.body.classList.add('menu-open'); 
     });
     if (cb) cb.addEventListener('click', closeMenu);
     if (ov) ov.addEventListener('click', closeMenu);
