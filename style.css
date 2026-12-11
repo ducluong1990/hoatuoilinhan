@@ -54,7 +54,7 @@ img { max-width: 100%; display: block; }
 /* CĂN GIỮA ICON HEADER TUYỆT ĐỐI */
 .header-social { display: flex; gap: 8px; align-items: center; }
 .header-social a { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); padding: 0; }
-.header-social a i { font-size: 15px; line-height: 1; display: block; margin: 0; }
+.header-social a i { font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .header-social a.zalo { background: var(--zalo); } 
 .header-social a.fb { background: var(--fb); }
 
@@ -74,9 +74,10 @@ img { max-width: 100%; display: block; }
 .mobile-menu a { display: block; padding: 14px 0; font-weight: 500; }
 .menu-contact { margin-top: 24px; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
 
-/* NÚT TRONG MENU MOBILE - BỎ HOÀN TOÀN VÒNG TRÒN */
+/* NÚT TRONG MENU MOBILE */
 .menu-contact .btn { display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 16px; font-size: 15px; gap: 8px; border-radius: 8px; }
-.menu-contact .btn i { margin: 0; padding: 0; font-size: 16px; transform: none; }
+.menu-contact .btn i { margin: 0; padding: 0; font-size: 16px; }
+.menu-contact .btn svg { margin-right: 4px; }
 .btn-zalo { background: var(--zalo) !important; color: var(--white) !important; }
 .btn-fb { background: var(--fb) !important; color: var(--white) !important; }
 
@@ -98,7 +99,7 @@ body.menu-open .mobile-sticky-bar { display: none !important; }
 .btn-green { background: var(--green); color: var(--white); }
 .btn-green:hover { background: var(--green-dark); }
 .btn-lg { padding: 14px 32px; font-size: 1rem; }
-.btn-block { display: flex; width: 100%; }
+.btn-block { display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px;}
 
 /* HERO */
 .hero {
@@ -200,6 +201,7 @@ body.menu-open .mobile-sticky-bar { display: none !important; }
 .footer-contact { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .footer-contact a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(255,255,255,.05); border-radius: 8px; }
 .footer-contact a:hover { background: rgba(255,255,255,.1); }
+.footer-contact a svg { flex-shrink: 0; }
 .footer-social { display: flex; gap: 10px; margin-top: 16px; }
 .footer-social a { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); }
 .footer-social .zalo { background: var(--zalo); } .footer-social .fb { background: var(--fb); } .footer-social .phone { background: var(--phone); }
@@ -208,15 +210,7 @@ body.menu-open .mobile-sticky-bar { display: none !important; }
 /* FAB */
 .fab-stack { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 12px; }
 .fab { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; box-shadow: 0 4px 16px rgba(0,0,0,.2); position: relative; cursor: pointer; transition: transform .2s; padding: 0; }
-.fab i { line-height: 1; display: block; }
-
-/* CĂN GIỮA ICON FAB TUYỆT ĐỐI */
-.fab.fb i { 
-  font-size: 1.2rem; /* Kích thước chuẩn để cân đối với các icon khác */
-  transform: none; /* Xóa bỏ các lệnh dịch chuyển gây lệch tâm */
-  margin: 0;
-}
-
+.fab i { line-height: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .fab:hover { transform: scale(1.1); }
 .fab.zalo { background: var(--zalo); animation: pulse 2s infinite; }
 .fab.phone { background: var(--phone); animation: pulse 2s infinite 0.5s; }
@@ -224,7 +218,6 @@ body.menu-open .mobile-sticky-bar { display: none !important; }
 .fab .tooltip { position: absolute; right: 68px; top: 50%; transform: translateY(-50%); background: var(--charcoal); color: var(--white); padding: 6px 12px; border-radius: 6px; font-size: .78rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .fab:hover .tooltip { opacity: 1; }
 
-/* FIX LỖI VÒNG TRÒN TRẮNG TRÊN PC BẰNG CÁCH ĐỔI KEYFRAMES */
 @keyframes pulse { 
   0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2); }
   70% { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); }
@@ -257,7 +250,8 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .contact-boxes { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
 .contact-box { background: var(--white); padding: 32px 24px; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); }
 .contact-box i { font-size: 2rem; margin-bottom: 16px; }
-.contact-box.zalo i { color: var(--zalo); } .contact-box.phone i { color: var(--phone); } .contact-box.fb i { color: var(--fb); }
+.contact-box svg { margin: 0 auto 16px; }
+.contact-box.zalo i { color: var(--zalo); } .contact-box.phone i { color: var(--phone); } .contact-box.fb svg { color: var(--fb); }
 .contact-box h3 { margin-bottom: 8px; font-size: 1.1rem; }
 .contact-box a { color: var(--gray); font-size: .9rem; font-weight: 500; }
 

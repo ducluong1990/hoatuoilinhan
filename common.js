@@ -83,6 +83,10 @@
     }).join('');
   }
 
+  // SVG CHUẨN CHO FACEBOOK ĐỂ KHÔNG BAO GIỜ BỊ LỖI FONT
+  const fbSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" style="width: 14px; height: 14px; display: block;"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>`;
+  const fbSvgLarge = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" style="width: 20px; height: 20px; display: block;"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>`;
+
   const headerHTML = `
     <header class="site-header">
       <div class="container header-inner">
@@ -92,7 +96,7 @@
           <a href="tel:0967438802" class="header-hotline"><i class="fas fa-phone"></i><span>0967 438 802</span></a>
           <div class="header-social">
             <a href="https://zalo.me/0967438802" target="_blank" class="zalo" title="Zalo"><i class="fas fa-comment-dots"></i></a>
-            <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fb" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fb" title="Facebook">${fbSvg}</a>
           </div>
           <a href="dat-hoa.html" class="header-cta">Đặt hoa ngay</a>
           <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
@@ -108,7 +112,7 @@
       <div class="menu-contact">
         <a href="tel:0967438802" class="btn btn-green btn-block"><i class="fas fa-phone"></i> Gọi 0967 438 802</a>
         <a href="https://zalo.me/0967438802" target="_blank" class="btn btn-zalo btn-block"><i class="fas fa-comment-dots"></i> Chat Zalo</a>
-        <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="btn btn-fb btn-block"><i class="fab fa-facebook"></i> Fanpage</a>
+        <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="btn btn-fb btn-block">${fbSvg} Fanpage</a>
       </div>
     </aside>`;
 
@@ -123,7 +127,7 @@
             <div class="footer-social">
               <a href="https://zalo.me/0967438802" target="_blank" class="zalo"><i class="fas fa-comment-dots"></i></a>
               <a href="tel:0967438802" class="phone"><i class="fas fa-phone"></i></a>
-              <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fb"><i class="fab fa-facebook"></i></a>
+              <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fb">${fbSvg}</a>
             </div>
           </div>
           <div class="footer-col">
@@ -148,7 +152,7 @@
             <div class="footer-contact">
               <a href="tel:0967438802"><i class="fas fa-phone"></i> 0967 438 802</a>
               <a href="https://zalo.me/0967438802" target="_blank"><i class="fas fa-comment-dots"></i> Zalo: 0967 438 802</a>
-              <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank"><i class="fab fa-facebook"></i> facebook.com/hoatuoilinhanhanoi</a>
+              <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank">${fbSvg} facebook.com/hoatuoilinhanhanoi</a>
             </div>
           </div>
         </div>
@@ -160,7 +164,7 @@
     <div class="fab-stack">
       <a href="https://zalo.me/0967438802" target="_blank" class="fab zalo" aria-label="Zalo"><i class="fas fa-comment-dots"></i><span class="tooltip">Nhắn Zalo</span></a>
       <a href="tel:0967438802" class="fab phone" aria-label="Gọi điện"><i class="fas fa-phone"></i><span class="tooltip">Gọi 0967 438 802</span></a>
-      <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fab fb" aria-label="Facebook"><i class="fab fa-facebook"></i><span class="tooltip">Fanpage Facebook</span></a>
+      <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fab fb" aria-label="Facebook">${fbSvgLarge}<span class="tooltip">Fanpage Facebook</span></a>
     </div>
     <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang"><i class="fas fa-arrow-up"></i></button>
     <div class="mobile-sticky-bar">
