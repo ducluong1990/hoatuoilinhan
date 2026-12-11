@@ -162,9 +162,9 @@
 
   const fabHTML = `
     <div class="fab-stack">
-      <a href="https://zalo.me/0967438802" target="_blank" class="fab zalo" aria-label="Zalo"><i class="fas fa-comment-dots"></i><span class="tooltip">Nhắn Zalo</span></a>
-      <a href="tel:0967438802" class="fab phone" aria-label="Gọi điện"><i class="fas fa-phone"></i><span class="tooltip">Gọi 0967 438 802</span></a>
-      <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fab fb" aria-label="Facebook">${fbSvgLarge}<span class="tooltip">Fanpage Facebook</span></a>
+      <a href="https://zalo.me/0967438802" target="_blank" class="fab zalo" aria-label="Zalo"><i class="fas fa-comment-dots"></i><span class="tooltip" style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;">Nhắn Zalo</span></a>
+      <a href="tel:0967438802" class="fab phone" aria-label="Gọi điện"><i class="fas fa-phone"></i><span class="tooltip" style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;">Gọi 0967 438 802</span></a>
+      <a href="https://www.facebook.com/hoatuoilinhanhanoi" target="_blank" class="fab fb" aria-label="Facebook">${fbSvgLarge}<span class="tooltip" style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;">Fanpage Facebook</span></a>
     </div>
 
     <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang"><i class="fas fa-arrow-up"></i></button>
